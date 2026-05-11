@@ -1,0 +1,274 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1">-->
+<!--    <title>Login</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="/css/app.css">-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="container-fluid min-vh-100">-->
+<!--    <div class="row min-vh-100">-->
+<!--        <div class="col-lg-7 d-none d-lg-flex align-items-center bg-dark text-light p-5">-->
+<!--            <div class="px-5">-->
+<!--                <span class="badge bg-primary-subtle text-primary-emphasis mb-3">Smart Academic Platform</span>-->
+<!--                <h1 class="display-5 fw-bold mb-3">Ho tro hoc thuat<br>& quan ly lab<br>thong minh</h1>-->
+<!--                <p class="text-secondary-emphasis">Ket noi sinh vien voi giang vien, quan ly phieu muon va cap phat thiet bi trong mot nen tang duy nhat.</p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="col-lg-5 d-flex align-items-center justify-content-center p-4">-->
+<!--            <div class="glass-card p-4 w-100" style="max-width: 430px;">-->
+<!--                <h3 class="fw-bold mb-1">Dang nhap</h3>-->
+<!--                <p class="text-secondary mb-4">Chao mung tro lai he thong SALSP</p>-->
+
+<!--                <div class="btn-group w-100 mb-3 role-picker" role="group" aria-label="roles">-->
+<!--                    <button type="button" class="btn btn-outline-secondary role-btn active" data-role="student">Sinh vien</button>-->
+<!--                    <button type="button" class="btn btn-outline-secondary role-btn" data-role="lecturer">Giang vien</button>-->
+<!--                    <button type="button" class="btn btn-outline-secondary role-btn" data-role="admin">Admin</button>-->
+<!--                </div>-->
+
+<!--                <div th:if="${error}" class="alert alert-danger py-2 small" th:text="${error}"></div>-->
+<!--                <form th:action="@{/auth/login}" method="post" th:object="${loginRequest}">-->
+<!--                    <div class="mb-3">-->
+<!--                        <label class="form-label">Ten dang nhap</label>-->
+<!--                        <input id="usernameInput" class="form-control form-control-lg" type="text" th:field="*{username}" required>-->
+<!--                    </div>-->
+<!--                    <div class="mb-2">-->
+<!--                        <label class="form-label">Mat khau</label>-->
+<!--                        <input id="passwordInput" class="form-control form-control-lg" type="password" th:field="*{password}" required>-->
+<!--                    </div>-->
+<!--                    <button class="btn btn-primary w-100 mt-3">Dang nhap</button>-->
+<!--                </form>-->
+<!--                <div class="bg-light border rounded p-2 small mt-3">-->
+<!--                    <div><strong>Demo Admin:</strong> admin / 123456</div>-->
+<!--                    <div><strong>Demo Lecturer:</strong> lecturer1 / 123456</div>-->
+<!--                </div>-->
+<!--                <p class="small text-secondary mt-3 mb-0">Chua co tai khoan? <a href="/auth/register">Dang ky</a></p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<script src="/js/app.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!--đây là giao diện cần thao tác-->
+<!-- LOGIN PAGE -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SALSP</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#09090B] text-white min-h-screen overflow-hidden">
+
+<div class="grid lg:grid-cols-2 min-h-screen">
+
+    <!-- LEFT -->
+    <div class="hidden lg:flex flex-col justify-between p-14 relative overflow-hidden border-r border-white/10">
+
+        <div class="absolute inset-0 bg-gradient-to-br from-violet-950/50 via-[#09090B] to-[#09090B]"></div>
+
+        <div class="absolute top-20 left-10 w-80 h-80 rounded-full bg-violet-500/20 blur-[100px]"></div>
+
+        <div class="relative z-10">
+            <div class="flex items-center gap-3 mb-16">
+                <div class="w-10 h-10 rounded-xl bg-violet-600 flex items-center justify-center">
+                    <i data-lucide="flask-conical"></i>
+                </div>
+
+                <span class="font-bold text-xl">SALSP</span>
+            </div>
+
+            <p class="uppercase tracking-[0.3em] text-violet-400 text-xs mb-5">
+                Smart Academic Platform
+            </p>
+
+            <h1 class="text-6xl font-bold leading-tight mb-6">
+                Hỗ trợ học thuật<br>
+                & quản lý lab<br>
+                thông minh
+            </h1>
+
+            <p class="text-zinc-400 text-lg max-w-lg leading-relaxed">
+                Kết nối sinh viên với giảng viên, quản lý phiếu mượn
+                và cấp phát thiết bị trong một nền tảng duy nhất.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 relative z-10">
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                <i data-lucide="graduation-cap" class="text-violet-400 w-5 h-5 mb-3"></i>
+                <h3 class="font-bold text-2xl">1,240+</h3>
+                <p class="text-zinc-400 text-sm">Sinh viên</p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                <i data-lucide="user-check" class="text-violet-400 w-5 h-5 mb-3"></i>
+                <h3 class="font-bold text-2xl">45+</h3>
+                <p class="text-zinc-400 text-sm">Giảng viên</p>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                <i data-lucide="cpu" class="text-violet-400 w-5 h-5 mb-3"></i>
+                <h3 class="font-bold text-2xl">200+</h3>
+                <p class="text-zinc-400 text-sm">Thiết bị</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex items-center justify-center p-6">
+
+        <div class="w-full max-w-md">
+
+            <div class="mb-8">
+                <h2 class="text-4xl font-bold mb-2">
+                    Đăng nhập
+                </h2>
+
+                <p class="text-zinc-400">
+                    Chào mừng trở lại hệ thống SALSP
+                </p>
+            </div>
+
+            <!-- ROLE -->
+            <div class="grid grid-cols-3 gap-2 bg-zinc-900 p-1 rounded-2xl mb-6">
+
+                <button type="button"
+                        class="role-btn py-3 rounded-xl bg-violet-600 text-sm font-semibold"
+                        data-role="student">
+                    Sinh viên
+                </button>
+
+                <button type="button"
+                        class="role-btn py-3 rounded-xl text-zinc-400 hover:bg-zinc-800 transition"
+                        data-role="lecturer">
+                    Giảng viên
+                </button>
+
+                <button type="button"
+                        class="role-btn py-3 rounded-xl text-zinc-400 hover:bg-zinc-800 transition"
+                        data-role="admin">
+                    Admin
+                </button>
+
+            </div>
+
+            <!-- ERROR -->
+            <div th:if="${error}"
+                 class="mb-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-4 text-sm"
+                 th:text="${error}">
+            </div>
+
+            <!-- FORM -->
+            <form th:action="@{/auth/login}"
+                  method="post"
+                  th:object="${loginRequest}"
+                  class="space-y-5">
+
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">
+                        Tên đăng nhập
+                    </label>
+
+                    <input id="usernameInput"
+                           type="text"
+                           th:field="*{username}"
+                           required
+                           class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition">
+                </div>
+
+                <div>
+                    <label class="text-sm text-zinc-400 block mb-2">
+                        Mật khẩu
+                    </label>
+
+                    <input id="passwordInput"
+                           type="password"
+                           th:field="*{password}"
+                           required
+                           class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition">
+                </div>
+
+                <button class="w-full bg-violet-600 hover:bg-violet-500 transition rounded-2xl py-4 font-bold">
+                    Đăng nhập →
+                </button>
+
+            </form>
+
+            <!-- DEMO -->
+            <div class="mt-6 bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-sm space-y-2">
+
+                <div>
+                    <span class="font-bold text-violet-400">
+                        Demo Admin:
+                    </span>
+                    admin / 123456
+                </div>
+
+                <div>
+                    <span class="font-bold text-violet-400">
+                        Demo Lecturer:
+                    </span>
+                    lecturer1 / 123456
+                </div>
+
+            </div>
+
+            <p class="mt-6 text-zinc-400 text-sm text-center">
+                Chưa có tài khoản?
+                <a href="/auth/register"
+                   class="text-violet-400 hover:underline">
+                    Đăng ký
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll(".role-btn");
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", function () {
+                buttons.forEach((b) => {
+                    b.classList.remove("bg-violet-600", "text-white", "font-semibold");
+                    b.classList.add("text-zinc-400");
+                });
+                btn.classList.add("bg-violet-600", "text-white", "font-semibold");
+                btn.classList.remove("text-zinc-400");
+            });
+        });
+        lucide.createIcons();
+    });
+</script>
+
+</body>
+</html>

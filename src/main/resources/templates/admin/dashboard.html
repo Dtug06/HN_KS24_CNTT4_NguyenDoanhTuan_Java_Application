@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SALSP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
+</head>
+<body class="dark bg-[#09090b] text-white" style="font-family:'DM Sans',sans-serif">
+
+<div class="flex h-screen overflow-hidden">
+
+    <aside class="w-[270px] bg-[#0f0f12] border-r border-white/10 flex flex-col">
+        <div class="h-[72px] border-b border-white/10 flex items-center gap-3 px-6">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-violet-800 flex items-center justify-center shadow-lg shadow-violet-600/30">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h1 class="font-bold tracking-tight text-lg">SALSP</h1>
+                <p class="text-xs text-zinc-500 font-mono">ADMIN PANEL</p>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-4 py-5">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-zinc-500 font-mono px-3 mb-3">Navigation</p>
+            <div class="space-y-1">
+                <a th:href="@{/admin/dashboard(tab='overview')}"
+                   class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-zinc-400 hover:text-white">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+
+                <button type="button" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-600 cursor-not-allowed opacity-50 pointer-events-none" title="UI minh họa (không triển khai CRUD user)">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Người dùng</span>
+                </button>
+
+                <a th:href="@{/admin/dashboard(tab='equipment-create')}"
+                   class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-zinc-400 hover:text-white">
+                    <i data-lucide="package" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Thêm thiết bị</span>
+                </a>
+
+                <a th:href="@{/admin/dashboard(tab='equipment-list')}"
+                   class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-zinc-400 hover:text-white">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Danh mục thiết bị</span>
+                </a>
+
+                <a th:href="@{/admin/dashboard(tab='issuing')}"
+                   class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-zinc-400 hover:text-white">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Phiếu chờ cấp phát</span>
+                </a>
+
+                <a th:href="@{/admin/dashboard(tab='profile')}"
+                   class="w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-white/5 text-zinc-400 hover:text-white">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Hồ sơ Admin</span>
+                </a>
+
+                <button type="button" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-600 cursor-not-allowed opacity-50 pointer-events-none" title="UI cố định">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Thống kê</span>
+                </button>
+                <button type="button" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-600 cursor-not-allowed opacity-50 pointer-events-none" title="UI cố định">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="text-sm font-medium">Cài đặt</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 p-4">
+            <div class="bg-white/[0.03] border border-white/5 rounded-xl p-3 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-violet-600 flex items-center justify-center font-bold text-sm uppercase">A</div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold truncate" th:text="${profile.fullName}">Admin</p>
+                    <p class="text-xs text-zinc-500 truncate" th:text="${profile.email}">email</p>
+                </div>
+                <form th:action="@{/auth/logout}" method="post">
+                    <button type="submit" class="text-zinc-400 hover:text-white transition-colors"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-[72px] border-b border-white/10 bg-[#09090b]/70 backdrop-blur-xl px-6 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold" th:switch="${activeTab}">
+                    <span th:case="'overview'">Admin Dashboard</span>
+                    <span th:case="'equipment-create'">Thêm thiết bị</span>
+                    <span th:case="'equipment-list'">Danh mục thiết bị</span>
+                    <span th:case="'issuing'">Phiếu chờ cấp phát</span>
+                    <span th:case="'profile'">Hồ sơ</span>
+                    <span th:case="*">Admin</span>
+                </h2>
+                <p class="text-sm text-zinc-400">Quản lý hệ thống SALSP</p>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 bg-[#09090b]">
+
+            <div th:if="${error}" class="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300" th:text="${error}"></div>
+
+            <!-- OVERVIEW -->
+            <th:block th:if="${activeTab == 'overview'}">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-[#111114] border border-white/10 rounded-2xl p-5">
+                        <p class="text-sm text-zinc-400 mb-2">Thiết bị trong danh mục</p>
+                        <h3 class="text-3xl font-bold" th:text="${equipments.size()}">0</h3>
+                    </div>
+                    <div class="bg-[#111114] border border-white/10 rounded-2xl p-5">
+                        <p class="text-sm text-zinc-400 mb-2">Phiếu chờ cấp phát</p>
+                        <h3 class="text-3xl font-bold" th:text="${pendingRecords.size()}">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-[#111114] border border-white/10 rounded-2xl p-6">
+                    <h3 class="font-bold text-lg mb-4">Đi đến chức năng quản trị</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <a th:href="@{/admin/dashboard(tab='equipment-create')}" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-sm">Thêm thiết bị</a>
+                        <a th:href="@{/admin/dashboard(tab='equipment-list')}" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-sm">Danh mục thiết bị</a>
+                        <a th:href="@{/admin/dashboard(tab='issuing')}" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm">Phiếu chờ cấp phát</a>
+                        <a th:href="@{/admin/dashboard(tab='profile')}" class="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-sm">Hồ sơ cá nhân</a>
+                    </div>
+                </div>
+            </th:block>
+
+            <!-- PROFILE -->
+            <th:block th:if="${activeTab == 'profile'}">
+                <div class="max-w-2xl bg-[#111114] border border-white/10 rounded-2xl p-6">
+                    <h3 class="font-bold text-lg mb-6">Hồ sơ cá nhân</h3>
+                    <form th:action="@{/admin/profile}" method="post" class="space-y-4">
+                        <input name="fullName" th:value="${profile.fullName}" required class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500"/>
+                        <input name="email" type="email" th:value="${profile.email}" required class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500"/>
+                        <input name="phone" th:value="${profile.phone}" class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500"/>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold">Lưu</button>
+                    </form>
+                </div>
+            </th:block>
+
+            <!-- CREATE EQUIPMENT -->
+            <th:block th:if="${activeTab == 'equipment-create'}">
+                <div class="max-w-xl bg-[#111114] border border-white/10 rounded-2xl p-6">
+                    <h3 class="font-bold text-lg mb-6">Thêm thiết bị</h3>
+                    <form th:action="@{/admin/equipments}" method="post" class="space-y-4">
+                        <input name="name" required placeholder="Tên thiết bị" class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm"/>
+                        <textarea name="description" placeholder="Mô tả" class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm min-h-[100px]"></textarea>
+                        <input name="quantity" type="number" min="0" required placeholder="Số lượng" class="w-full bg-[#18181b] border border-white/10 rounded-xl px-4 py-3 text-sm"/>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold">Lưu</button>
+                    </form>
+                </div>
+            </th:block>
+
+            <!-- EQUIPMENT LIST -->
+            <th:block th:if="${activeTab == 'equipment-list'}">
+                <div class="bg-[#111114] border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+                        <h3 class="font-bold text-lg">Danh mục thiết bị</h3>
+                        <a th:href="@{/admin/dashboard(tab='equipment-create')}" class="text-sm text-violet-400">Thêm mới</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-white/[0.03] text-left text-xs font-mono text-zinc-500 uppercase">
+                                <tr>
+                                    <th class="px-6 py-4">Thiết bị</th>
+                                    <th class="px-6 py-4">Tồn</th>
+                                    <th class="px-6 py-4"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5">
+                                <tr th:if="${equipments == null or equipments.isEmpty()}">
+                                    <td colspan="3" class="px-6 py-8 text-center text-zinc-500">Chưa có thiết bị</td>
+                                </tr>
+                                <tr th:each="equipment : ${equipments}" class="hover:bg-white/[0.02]">
+                                    <td class="px-6 py-4 align-top">
+                                        <form th:action="@{/admin/equipments/{id}/update(id=${equipment.id})}" method="post" class="space-y-2 max-w-xl">
+                                            <input name="name" th:value="${equipment.name}" required class="w-full bg-[#18181b] border border-white/10 rounded-lg px-3 py-2"/>
+                                            <input name="description" th:value="${equipment.description}" class="w-full bg-[#18181b] border border-white/10 rounded-lg px-3 py-2 text-xs"/>
+                                            <div class="flex gap-2 items-center">
+                                                <input name="quantity" type="number" min="0" th:value="${equipment.quantity}" required class="w-24 bg-[#18181b] border border-white/10 rounded-lg px-3 py-2"/>
+                                                <button type="submit" class="px-3 py-2 rounded-lg bg-violet-600/80 text-xs">Cập nhật</button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                    <td class="px-6 py-4 align-top text-zinc-300" th:text="${equipment.quantity}"></td>
+                                    <td class="px-6 py-4 align-top">
+                                        <form th:action="@{/admin/equipments/{id}/delete(id=${equipment.id})}" method="post"
+                                              onsubmit="return confirm('Xóa thiết bị này?');">
+                                            <button type="submit" class="text-red-400 hover:text-red-300 text-xs border border-red-500/30 rounded-lg px-3 py-2">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </th:block>
+
+            <!-- ISSUING -->
+            <th:block th:if="${activeTab == 'issuing'}">
+                <div class="bg-[#111114] border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="px-6 py-5 border-b border-white/10">
+                        <h3 class="font-bold text-lg">Phiếu chờ xác nhận xuất kho</h3>
+                        <p class="text-sm text-zinc-400 mt-1">Sau khi giảng viên hoàn tất tư vấn (CORE-06), phiếu vào trạng thái chờ cấp phát.</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-white/[0.03] text-left text-xs font-mono text-zinc-500 uppercase">
+                                <tr>
+                                    <th class="px-6 py-4">ID</th>
+                                    <th class="px-6 py-4">Sinh viên</th>
+                                    <th class="px-6 py-4">Thiết bị</th>
+                                    <th class="px-6 py-4">Trạng thái</th>
+                                    <th class="px-6 py-4"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5">
+                                <tr th:if="${pendingRecords == null or pendingRecords.isEmpty()}">
+                                    <td colspan="5" class="px-6 py-8 text-center text-zinc-500">Không có phiếu chờ cấp phát</td>
+                                </tr>
+                                <tr th:each="record : ${pendingRecords}" class="hover:bg-white/[0.02]">
+                                    <td class="px-6 py-4 font-mono" th:text="${record.id}"></td>
+                                    <td class="px-6 py-4" th:text="${record.student.fullName}"></td>
+                                    <td class="px-6 py-4 text-zinc-300" th:text="${recordItemSummary[record.id]}"></td>
+                                    <td class="px-6 py-4"><span class="text-amber-400 text-xs" th:text="${record.status}"></span></td>
+                                    <td class="px-6 py-4">
+                                        <form th:action="@{/admin/records/{id}/issue(id=${record.id})}" method="post">
+                                            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-medium">Xác nhận xuất kho</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </th:block>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide) lucide.createIcons();
+    });
+</script>
+</body>
+</html>

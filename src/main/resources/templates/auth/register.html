@@ -1,0 +1,266 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1">-->
+<!--    <title>Register</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <link rel="stylesheet" href="/css/app.css">-->
+<!--</head>-->
+<!--<body class="d-flex align-items-center py-4">-->
+<!--<div class="container fade-in">-->
+<!--    <div class="row justify-content-center">-->
+<!--        <div class="col-md-6">-->
+<!--            <div class="glass-card p-4">-->
+<!--                <h3 class="fw-bold mb-3">Dang ky sinh vien</h3>-->
+<!--                <div th:if="${error}" class="alert alert-danger py-2" th:text="${error}"></div>-->
+<!--                <form th:action="@{/auth/register}" method="post" th:object="${registerRequest}">-->
+<!--                    <div class="row g-3">-->
+<!--                        <div class="col-md-6">-->
+<!--                            <label class="form-label">Username</label>-->
+<!--                            <input class="form-control" type="text" th:field="*{username}" required>-->
+<!--                        </div>-->
+<!--                        <div class="col-md-6">-->
+<!--                            <label class="form-label">Password</label>-->
+<!--                            <input class="form-control" type="password" th:field="*{password}" required>-->
+<!--                        </div>-->
+<!--                        <div class="col-12">-->
+<!--                            <label class="form-label">Ho ten</label>-->
+<!--                            <input class="form-control" type="text" th:field="*{fullName}" required>-->
+<!--                        </div>-->
+<!--                        <div class="col-md-6">-->
+<!--                            <label class="form-label">Email</label>-->
+<!--                            <input class="form-control" type="email" th:field="*{email}" required>-->
+<!--                        </div>-->
+<!--                        <div class="col-md-6">-->
+<!--                            <label class="form-label">So dien thoai</label>-->
+<!--                            <input class="form-control" type="text" th:field="*{phone}">-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                    <button class="btn btn-primary w-100 mt-4">Tao tai khoan</button>-->
+<!--                </form>-->
+<!--                <p class="small text-secondary mt-3 mb-0">Da co tai khoan? <a href="/auth/login">Dang nhap</a></p>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--<script src="/js/app.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+<!--đây là giao diện cần thao tác-->
+<!-- auth/register.html -->
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Đăng ký - SALSP</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            font-family:'DM Sans', sans-serif;
+            background:#09090b;
+        }
+
+        .title-font{
+            font-family:'Instrument Serif', serif;
+        }
+
+    </style>
+</head>
+
+<body class="text-white">
+
+<div class="min-h-screen flex">
+
+    <!-- LEFT -->
+    <div class="hidden lg:flex w-[44%] p-14 relative overflow-hidden flex-col justify-center">
+
+        <div class="absolute inset-0 bg-gradient-to-b from-cyan-950/30 via-zinc-950 to-zinc-950"></div>
+
+        <div class="absolute top-24 right-0 w-72 h-72 rounded-full bg-cyan-500/10 blur-[80px]"></div>
+
+        <div class="relative">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3 mb-10">
+
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center">
+                    <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                </div>
+
+                <span class="font-bold text-lg">SALSP</span>
+
+            </div>
+
+            <h2 class="title-font text-5xl leading-tight mb-5">
+                Tham gia<br>
+                <span class="text-violet-400">cộng đồng</span><br>
+                học thuật
+            </h2>
+
+            <p class="text-zinc-400 leading-relaxed mb-10">
+                Đăng ký tài khoản để truy cập hệ thống đặt lịch tư vấn
+                và quản lý thiết bị thực hành.
+            </p>
+
+            <div class="space-y-4">
+
+                <div class="flex items-center gap-3">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-zinc-400 text-sm">
+            Đặt lịch tư vấn với giảng viên
+          </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-zinc-400 text-sm">
+            Mượn thiết bị thực hành phòng Lab
+          </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-zinc-400 text-sm">
+            Theo dõi hồ sơ học tập
+          </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex-1 flex items-center justify-center p-8 overflow-y-auto">
+
+        <div class="w-full max-w-md py-6">
+
+            <div class="mb-6">
+                <h1 class="text-3xl font-bold mb-2">
+                    Tạo tài khoản
+                </h1>
+
+                <p class="text-zinc-400 text-sm">
+                    Điền thông tin để đăng ký vào hệ thống SALSP
+                </p>
+            </div>
+
+            <div th:if="${error}" class="mb-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-4 text-sm" th:text="${error}"></div>
+
+            <!-- FORM -->
+            <form th:action="@{/auth/register}" method="post" th:object="${registerRequest}" class="space-y-4">
+
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">
+                        Họ và tên *
+                    </label>
+
+                    <input type="text"
+                           th:field="*{fullName}"
+                           required
+                           placeholder="Nguyễn Văn A"
+                           class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 outline-none focus:border-violet-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-2">
+                            Username *
+                        </label>
+
+                        <input type="text"
+                               th:field="*{username}"
+                               required
+                               placeholder="username"
+                               class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 outline-none focus:border-violet-500">
+                    </div>
+
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-2">
+                            Số điện thoại
+                        </label>
+
+                        <input type="text"
+                               th:field="*{phone}"
+                               placeholder="0912345678"
+                               class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 outline-none focus:border-violet-500">
+                    </div>
+
+                </div>
+
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">
+                        Email *
+                    </label>
+
+                    <input type="email"
+                           th:field="*{email}"
+                           required
+                           placeholder="email@example.com"
+                           class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 outline-none focus:border-violet-500">
+                </div>
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">
+                        Mật khẩu *
+                    </label>
+                    <input type="password"
+                           th:field="*{password}"
+                           required
+                           placeholder="••••••••"
+                           class="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-4 py-3 outline-none focus:border-violet-500">
+                </div>
+
+                <!-- Notice -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center gap-3">
+
+                    <i data-lucide="shield" class="w-4 h-4 text-violet-400"></i>
+
+                    <p class="text-xs text-zinc-400">
+                        Mật khẩu được mã hóa BCrypt trước khi lưu DB
+                    </p>
+
+                </div>
+
+                <!-- Button -->
+                <button type="submit"
+                        class="w-full py-3 bg-violet-600 hover:bg-violet-700 transition rounded-2xl font-bold shadow-lg shadow-violet-500/20">
+                    Tạo tài khoản →
+                </button>
+
+                <p class="text-center text-sm text-zinc-400">
+                    Đã có tài khoản?
+
+                    <a href="/auth/login"
+                       class="text-violet-400 font-medium hover:underline">
+                        Đăng nhập
+                    </a>
+                </p>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
